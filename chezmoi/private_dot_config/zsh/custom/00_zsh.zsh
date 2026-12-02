@@ -29,5 +29,8 @@ bindkey '^[[1;5D' backward-word
 # default: *-?_-.[]~=/&;!#$%^(){}<>
 WORDCHARS='*?[]~=/;!%^(){}<>'
 
-# Restore CTRL+C clear line (on Mac OS?) again. probably messed up by an extension?
+# Handle CTRL+C in both legacy and Kitty keyboard protocol encodings.
 bindkey -M emacs '^C' send-break
+bindkey -M emacs $'\e[99;5u' send-break
+bindkey -M viins '^C' send-break
+bindkey -M viins $'\e[99;5u' send-break
