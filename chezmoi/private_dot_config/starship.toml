@@ -36,7 +36,9 @@ $gcloud\
 $openstack\
 $env_var\
 $crystal\
-$custom\
+${custom.sudo_session}\
+${custom.chezmoi_clean}\
+${custom.chezmoi_dirty}\
 $cmd_duration\
 $line_break\
 $lua\
@@ -91,8 +93,6 @@ style = "green bold"
 # command = "task +in count"
 # format = "[$symbol($output)]($style) inbox"
 
-
-
 [python]
 format = 'via [${symbol}(${version} )(\($virtualenv\) )]($style)'
 symbol = " "
@@ -104,3 +104,18 @@ when = true
 symbol = ""
 style = "bold red"
 description = "Active sudo session warning"
+
+
+[custom.chezmoi_clean]
+command = "printf '✓'"
+when = 'case "$PWD" in */dotfiles|*/dotfiles/*) command -v chezmoi >/dev/null 2>&1 && chezmoi_output=$(chezmoi status) && test -z "$chezmoi_output" ;; *) false ;; esac'
+format = "[$symbol](bold blue)[$output]($style) "
+symbol = " "
+style = "bold green"
+
+[custom.chezmoi_dirty]
+command = "printf '✗'"
+when = 'case "$PWD" in */dotfiles|*/dotfiles/*) command -v chezmoi >/dev/null 2>&1 && chezmoi_output=$(chezmoi status) && test -n "$chezmoi_output" ;; *) false ;; esac'
+format = "[$symbol](bold blue)[$output]($style) "
+symbol = " "
+style = "bold red"
