@@ -22,6 +22,13 @@ This will:
 * run chezmoi init
   * create the configuration (interactive)
 
+## Usage
+
+* Update files in `dotfiles` repo
+* run `chst` (or `chezmoi status`) to check if we are up-to-date
+* run `chd` (or `chezmoi diff`) to see the diff between working tree and home directory
+* run `cha` (or `chezmoi apply`) to apply the changes to your home directory
+
 ## Testing
 
 ```shell
