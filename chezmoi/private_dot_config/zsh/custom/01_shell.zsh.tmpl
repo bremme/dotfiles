@@ -1,6 +1,15 @@
 # Default shell tools ##########################################################################
 
-export PATH=$HOME/.local/bin:$HOME/bin:/sbin:/usr/games:$PATH:/home/linuxbrew/.linuxbrew/bin
+export PATH=$HOME/.local/bin:$HOME/bin:/sbin:/usr/games:$PATH
+
+if [[ -d "/home/linuxbrew/.linuxbrew/bin" ]]; then
+   export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+fi
+
+if [[ -d "$HOME/.lmstudio/bin" ]]; then
+   export PATH="$HOME/.lmstudio/bin:$PATH"
+fi
+
 
 # Make sure mise is loaded first
 if command -v mise > /dev/null 2>&1; then
