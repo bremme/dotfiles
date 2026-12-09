@@ -13,6 +13,8 @@ antidote load
 
 # Required for mise
 fpath+=('~/.local/share/zsh/site-functions')
+# Required for ansible
+fpath+=('/usr/lib/python3/dist-packages/argcomplete/bash_completion.d')
 
 autoload -Uz compinit; compinit
 
