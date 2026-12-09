@@ -34,3 +34,8 @@ packages:
     brew: zoxide
     apt: zoxide
     version: latest
+  - roles: [ workstation]
+    mise: sops
+    brew: sops
+    apt: sops
+    version: latest
