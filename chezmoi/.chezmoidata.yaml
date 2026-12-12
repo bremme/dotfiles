@@ -34,8 +34,18 @@ packages:
     brew: zoxide
     apt: zoxide
     version: latest
-  - roles: [ workstation]
+  - roles: [workstation]
     mise: sops
     brew: sops
     apt: sops
+    version: latest
+  - roles: [workstation]
+    mise: age
+    brew: age
+    apt: age
+    version: latest
+  - roles: [workstation]
+    mise: shellcheck
+    brew: shellcheck
+    apt: shellcheck
     version: latest
