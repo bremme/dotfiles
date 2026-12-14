@@ -1,6 +1,12 @@
 [user]
     name = {{ .gitName }}
     email = {{ .gitEmail }}
+[init]
+    defaultBranch = main
+[pull]
+    ff = true
+[push]
+    autoSetupRemote = true
 
 {{ if eq .chezmoi.hostname "MC-FL613VQ2RN" }}
 [commit]
