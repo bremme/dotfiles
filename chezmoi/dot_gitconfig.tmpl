@@ -17,5 +17,10 @@
 [commit]
     gpgSign = true
 [user]
-    signingkey = A461B222966381E0 
+    signingkey = A461B222966381E0
+{{ else if eq .chezmoi.hostname "oxygen" }}
+[commit]
+    gpgSign = true
+[user]
+    signingkey = C3E043E815A454DE 
 {{ end }}
