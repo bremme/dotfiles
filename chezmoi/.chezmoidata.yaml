@@ -7,7 +7,6 @@ packages:
   - roles: [edge, server, workstation]
     mise: chezmoi
     brew: chezmoi
-    apt: chezmoi
     version: latest
   - roles: [edge, server, workstation]
     mise: eza
@@ -37,12 +36,11 @@ packages:
   - roles: [edge, server, workstation]
     mise: fd
     brew: fd
-    apt: fd
+    apt: fd-find
     version: latest
   - roles: [workstation]
     mise: sops
     brew: sops
-    apt: sops
     version: latest
   - roles: [workstation]
     mise: age
