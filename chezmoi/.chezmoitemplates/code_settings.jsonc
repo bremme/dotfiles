@@ -10,6 +10,8 @@
     "editor.fontWeight": "500",
     "editor.fontLigatures": true,
     "editor.renderWhitespace": "all",
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
     "editor.rulers": [
         88,
         100,
@@ -166,7 +168,6 @@
     },
     "[dockercompose]": {
         "editor.insertSpaces": true,
-        "editor.tabSize": 2,
         "editor.autoIndent": "advanced",
         // "editor.defaultFormatter": "redhat.vscode-yaml"
         "editor.defaultFormatter": "SashaBusinaro.yaml-compose-sorter",
@@ -180,7 +181,6 @@
     },
     "[instructions]": {
         "editor.insertSpaces": true,
-        "editor.tabSize": 2,
         "editor.autoIndent": "advanced",
         "editor.unicodeHighlight.ambiguousCharacters": false,
         "editor.unicodeHighlight.invisibleCharacters": false,
