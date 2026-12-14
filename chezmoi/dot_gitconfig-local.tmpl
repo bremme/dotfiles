@@ -1,8 +1,8 @@
-
-{{ if eq .chezmoi.hostname "MC-FL613VQ2RN" }}
 [user]
     name = {{ .gitName }}
     email = {{ .gitEmail }}
+
+{{ if eq .chezmoi.hostname "MC-FL613VQ2RN" }}
 [commit]
     gpgSign = true
 [user]
