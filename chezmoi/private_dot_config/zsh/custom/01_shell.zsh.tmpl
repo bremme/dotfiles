@@ -30,8 +30,10 @@ alias chmox='chmod +x'
 alias proc="ps aux | grep"
 
 # set good defaults for cp
-alias cp="cp --interactive --recursive --archive --verbose"
+# same as cp --interactive --recursive --archive --verbose
+alias cp="cp -i -R -a -v"
 # set good defaults for rm
+# same as rm --recursive --interactive --verbose
 alias rm="rm -r -I -v"
 # set good defaults for mkdir
 alias mkdir="mkdir -p -v"
@@ -95,7 +97,7 @@ copy() {
   if [[ "$1" == "-s" ]]; then
     read -s "text?Type secret to copy: "
   else
-    read "text?Type text to copy: "ch
+    read "text?Type text to copy: "
   fi
 
   if command -v pbcopy >/dev/null; then
@@ -139,7 +141,7 @@ if command -v git > /dev/null 2>&1; then
       git commit -m "$*"
    }
    alias gst="git status"
-   alias ga= "git add"
+   alias ga="git add"
    alias gau="git add --update"
    alias gaa="git add --all"
    alias gc="git commit"
