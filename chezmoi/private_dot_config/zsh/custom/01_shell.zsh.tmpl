@@ -2,8 +2,8 @@
 
 export PATH=$HOME/.local/bin:$HOME/bin:/sbin:/usr/games:$PATH
 
-if [[ -d "/home/linuxbrew/.linuxbrew/bin" ]]; then
-   export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+if [[ -x "/home/linuxbrew/.linuxbrew/bin/brew" ]]; then
+   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
 if [[ -d "$HOME/.lmstudio/bin" ]]; then
@@ -58,6 +58,20 @@ alias ~="cd ~"
 
 if command -v fzf > /dev/null 2>&1; then
    source <(fzf --zsh)
+fi
+
+if command -v direnv > /dev/null 2>&1; then
+   eval "$(direnv hook zsh)"
+fi
+
+# Debian/Ubuntu: suggest packages for unknown commands
+[[ -f /etc/zsh_command_not_found ]] && source /etc/zsh_command_not_found
+
+if command -v fdfind > /dev/null 2>&1; then
+   alias fd=fdfind
+   alias f=fdfind
+elif command -v fd > /dev/null 2>&1; then
+   alias f=fd
 fi
 
 if command -v eza > /dev/null 2>&1; then
@@ -193,6 +207,28 @@ function _update() {
 alias update="_update"
 
 alias du="du -h"
+
+function _du_depth() {
+   command du -hxcd "$1" "${2:-.}" | sort -rh
+}
+alias du1="_du_depth 1"
+alias du2="_du_depth 2"
+alias du3="_du_depth 3"
+
+# grep aliases, env and processes
+alias grepa="alias | grep -i"
+alias grepe="env | grep -i"
+alias grepp="ps aux | grep -i"
+
+alias whatsmyip="curl ifconfig.me"
+# rerun the previous command with sudo
+alias please='sudo $(fc -ln -1)'
+
+# Find single board computers on the local network
+if command -v arp-scan > /dev/null 2>&1; then
+   alias find-pi="sudo arp-scan --localnet | grep -iE 'b8:27:eb|dc:a6:32|e4:5f:01|d8:3a:dd|28:cd:c1|2c:cf:67'"
+   alias find-orangepi="sudo arp-scan --localnet | grep -iE '12:22:1e|4a:f7:d2|6e:a5:4d|0a:af:65|02:81:b4|02:81:29'"
+fi
 
 # Mac specific settings
 {{ if eq .chezmoi.os "darwin" }}
