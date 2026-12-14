@@ -4,6 +4,12 @@
 .config/Code
 {{ end }}
 
+# Work only files #########################
+{{ if not .work }}
+.config/git/template
+.config/zsh/custom/30_work.zsh
+{{ end }}
+
 # Mac only files ##########################
 # ignore for everything NOT Mac
 {{ if ne .chezmoi.os "darwin" }}

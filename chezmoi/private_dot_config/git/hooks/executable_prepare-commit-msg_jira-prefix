@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Prefix the commit message with the Jira ticket from the branch name,
+# e.g. branch "ABC-123-some-feature" -> "ABC-123: <message>".
+set -euo pipefail
+
+commit_msg_file="$1"
+commit_source="${2:-}"
+
+# Leave merges, squashes and amended/reused messages untouched
+case "$commit_source" in
+  merge | squash | commit) exit 0 ;;
+esac
+
+branch_name="$(git branch --show-current)"
+ticket_number="$(printf '%s' "$branch_name" | grep -oE '^[a-zA-Z]+-[0-9]+' || true)"
+
+[ -n "$ticket_number" ] || exit 0
+
+prefix="${ticket_number}: "
+
+IFS= read -r first_line < "$commit_msg_file" || true
+if [[ "$first_line" == "$ticket_number"* ]]; then
+  exit 0
+fi
+
+echo "Found ticket number '$ticket_number', adding prefix '$prefix' to commit message"
+
+# Portable in-place edit (BSD and GNU sed differ on -i)
+tmp_file="$(mktemp)"
+{ printf '%s' "$prefix"; cat "$commit_msg_file"; } > "$tmp_file"
+mv "$tmp_file" "$commit_msg_file"

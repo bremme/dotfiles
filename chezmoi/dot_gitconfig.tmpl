@@ -3,6 +3,14 @@
     email = {{ .gitEmail }}
 [init]
     defaultBranch = main
+{{- if .work }}
+    # New clones get the Jira prefix hook
+    templateDir = ~/.config/git/template
+{{- end }}
+[alias]
+    # Opt-in hooks for existing repositories
+    enable-jira-prefix = "!ln -sf ~/.config/git/hooks/prepare-commit-msg_jira-prefix \"$(git rev-parse --git-path hooks)/prepare-commit-msg\""
+    enable-spotless = "!ln -sf ~/.config/git/hooks/pre-commit_spotless \"$(git rev-parse --git-path hooks)/pre-commit\""
 [pull]
     ff = true
 [push]

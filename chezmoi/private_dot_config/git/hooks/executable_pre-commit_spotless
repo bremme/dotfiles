@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Run Maven Spotless on staged Java files. Enable per repo with `git enable-spotless`.
+set -euo pipefail
+
+# IntelliJ IDEA does not always have mvn in PATH
+if ! command -v mvn &> /dev/null; then
+  export PATH="$PATH:$HOME/.sdkman/candidates/maven/current/bin"
+  export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
+  echo "Maven not found in PATH, added it."
+fi
+
+project_root_dir="$(git rev-parse --show-toplevel)"
+staged_java_files="$(git diff --cached --name-only --diff-filter=ACMR | { grep '\.java$' || true; } | sed "s|^|$project_root_dir/|" | paste -sd, -)"
+
+if [ -z "$staged_java_files" ]; then
+  exit 0
+fi
+
+echo "[pre-commit] Running: mvn spotless:apply -DspotlessFiles=\"$staged_java_files\""
+mvn spotless:apply -DspotlessFiles="$staged_java_files"
+
+# Optional: after an apply the check should never fail
+echo "[pre-commit] Running: mvn spotless:check -DspotlessFiles=\"$staged_java_files\""
+mvn spotless:check -DspotlessFiles="$staged_java_files"
