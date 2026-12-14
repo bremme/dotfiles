@@ -5,21 +5,13 @@ set -euo pipefail
 
 {{- if eq .chezmoi.os "darwin" }}
 # handle macOS case
-
-# Homebrew may have just been installed and not be on PATH yet
-if ! command -v brew &> /dev/null; then
-  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-    [ -x "$brew_bin" ] && eval "$("$brew_bin" shellenv)" && break
-  done
-fi
+{{ template "package-manager-path.sh" . }}
 
 brew bundle --file "$HOME/.dotfiles.Brewfile"
 
 {{- else if and (eq .chezmoi.os "linux") (or (eq .chezmoi.arch "amd64") (eq .chezmoi.arch "arm64")) }}
 # handle linux amd64 and arm64 case
-
-# mise.run installs to ~/.local/bin, which may not be on PATH yet
-export PATH="$HOME/.local/bin:$PATH"
+{{ template "package-manager-path.sh" . }}
 
 mise install --yes
 
