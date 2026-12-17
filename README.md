@@ -1,16 +1,16 @@
 # Dotfiles
 
-This repository contains my personal dotfiles
+This repository contains my personal dotfiles managed by `chezmoi`.
 
 ## Pre-requirement
 
-git
-zsh
-shell set to zsh
+* git
+* zsh
+* shell set to zsh
 
 ## Installation
 
-Run the boostrap script to start the installation
+Run the boostrap script to start the installation:
 
 ```shell
 ./bootstrap.sh
@@ -18,16 +18,33 @@ Run the boostrap script to start the installation
 
 This will:
 
-* download chezmoi
-* run chezmoi init
+* download `chezmoi`
+* run `chezmoi init`
   * create the configuration (interactive)
 
 ## Usage
 
-* Update files in `dotfiles` repo
-* run `chst` (or `chezmoi status`) to check if we are up-to-date
-* run `chd` (or `chezmoi diff`) to see the diff between working tree and home directory
-* run `cha` (or `chezmoi apply`) to apply the changes to your home directory
+The normal workflow looks like this:
+
+```shell
+# Check status
+chezmoi status  # or use the alias `chst`
+# Show the diff
+chezmoi diff    # or use the alias `chd`
+# Apply the changes
+chezmoi apply   # or use the alias `cha`
+```
+
+If you edit a destination file (the actual file in your home directory) there are a couple options to get the change into the source:
+
+```shell
+# Re-add the modified file -> use for non-templated files, copies destination to source
+chezmoi re-add <file-in-home-dir>
+# Three way merge destination, source and target state -> use for templates
+chezmoi merge <file-in-home-dir>
+```
+
+Alternatively you can just look at the diff and manually add the changes to the source.
 
 ## Testing
 
