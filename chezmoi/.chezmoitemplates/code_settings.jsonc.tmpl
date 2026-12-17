@@ -20,7 +20,10 @@
         "uv": true
     },
     "chat.viewSessions.orientation": "stacked",
-
+    "chat.defaultConfiguration": {
+        "approvals": "assisted",
+        "mode": "autopilot"
+    },
     // Generic settings ///////////////////////////////////////////////////////////////
     "editor.fontFamily": "'FiraCode Nerd Font Mono','Droid Sans Mono', 'monospace', 'monospace'",
     "editor.fontSize": 14,
@@ -37,10 +40,13 @@
     ],
     "editor.suggestSelection": "first",
     "editor.inlineSuggest.enabled": true,
+
     "diffEditor.ignoreTrimWhitespace": false,
+    
     "explorer.confirmDragAndDrop": false,
     "explorer.confirmDelete": false,
     "explorer.confirmPasteNative": false,
+    
     "files.associations": {
         "*.desktop": "ini",
         "flake8": "ini",
@@ -60,15 +66,18 @@
     "files.trimTrailingWhitespace": false,
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 30000,
+    
     "git.confirmSync": false,
     "git.autofetch": true,
     "git.blame.editorDecoration.enabled": false,
+    "git.detectWorktrees": true,
+    
     "update.showReleaseNotes": false,
+    "workbench.editor.useModal": "off",
     "workbench.editorAssociations": {
         "*.ipynb": "jupyter-notebook"
     },
 
-    "redhat.telemetry.enabled": false,
     // Terminal settings ///////////////////////////////////////////////////////////////
     "terminal.integrated.fontSize": 16,
     "terminal.integrated.fontFamily": "'FiraCode Nerd Font Mono'",
@@ -145,7 +154,8 @@
         },
         "editor.wordBasedSuggestions": "off"
     },
-    ////////////////////////////////////////////////////////////////////////////////////
+    // Extension settings //////////////////////////////////////////////////////////////
+    "redhat.telemetry.enabled": false,
     "sonarlint.connectedMode.connections.sonarcloud": [
         {
             "organizationKey": "bremme",
@@ -235,5 +245,5 @@
         "wheeljack",
         "zigbee",
         "ZIGBEE"
-    ],
+    ]
 }
