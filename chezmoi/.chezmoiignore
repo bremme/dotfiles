@@ -14,6 +14,6 @@
 # ignore for everything NOT Mac
 {{ if ne .chezmoi.os "darwin" }}
 Library
-.gnupg/gpg-agent.conf
+.gnupg
 .dotfiles.Brewfile
 {{ end }}
