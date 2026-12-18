@@ -2,7 +2,10 @@
   "files.associations": {
     "*.zsh.tmpl": "shellscript",
     "*.yaml.tmpl": "yaml",
+    "*.json.tmpl": "json",
+    "*.jsonc.tmpl": "jsonc",
     "*gitconfig*": "ini",
-    "*zsh*": "shellscript"
+    "*zsh*": "shellscript",
+    "ignore.tmpl": "ignore"
   }
 }

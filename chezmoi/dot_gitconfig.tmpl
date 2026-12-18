@@ -1,0 +1,34 @@
+[user]
+    name = {{ .gitName }}
+    email = {{ .gitEmail }}
+[init]
+    defaultBranch = main
+{{- if .work }}
+    # New clones get the Jira prefix hook
+    templateDir = ~/.config/git/template
+{{- end }}
+[alias]
+    # Opt-in hooks for existing repositories
+    enable-jira-prefix = "!ln -sf ~/.config/git/hooks/prepare-commit-msg_jira-prefix \"$(git rev-parse --git-path hooks)/prepare-commit-msg\""
+    enable-spotless = "!ln -sf ~/.config/git/hooks/pre-commit_spotless \"$(git rev-parse --git-path hooks)/pre-commit\""
+[pull]
+    ff = true
+[push]
+    autoSetupRemote = true
+
+{{ if eq .chezmoi.hostname "MC-FL613VQ2RN" }}
+[commit]
+    gpgSign = true
+[user]
+    signingkey = 38B2BCCA27FA0C5F
+{{ else if eq .chezmoi.hostname "carbon" }}
+[commit]
+    gpgSign = true
+[user]
+    signingkey = A461B222966381E0
+{{ else if eq .chezmoi.hostname "oxygen" }}
+[commit]
+    gpgSign = true
+[user]
+    signingkey = C3E043E815A454DE 
+{{ end }}

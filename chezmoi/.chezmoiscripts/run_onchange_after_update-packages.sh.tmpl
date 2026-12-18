@@ -5,11 +5,13 @@ set -euo pipefail
 
 {{- if eq .chezmoi.os "darwin" }}
 # handle macOS case
+{{ template "package-manager-path.sh" . }}
 
 brew bundle --file "$HOME/.dotfiles.Brewfile"
 
 {{- else if and (eq .chezmoi.os "linux") (or (eq .chezmoi.arch "amd64") (eq .chezmoi.arch "arm64")) }}
 # handle linux amd64 and arm64 case
+{{ template "package-manager-path.sh" . }}
 
 mise install --yes
 
@@ -18,14 +20,28 @@ mise install --yes
 printf "Unsupported architecture, try apt install fallback\n"
 
 sudo apt update
-apt_packages=(
+apt_wanted=(
 {{- range $package := .packages }}
-{{- if and $package.apt (has $.role $package.roles) }}
+{{- if and (hasKey $package "apt") (has $.role $package.roles) }}
 	"{{ $package.apt }}"
 {{- end }}
 {{- end }}
 )
-sudo apt install -y "${apt_packages[@]}"
+
+# Availability differs per Debian release, so skip what apt can't install
+apt_packages=()
+for pkg in "${apt_wanted[@]}"; do
+  candidate="$(apt-cache policy "$pkg" | awk '/Candidate:/ {print $2}')"
+  if [ -n "$candidate" ] && [ "$candidate" != "(none)" ]; then
+    apt_packages+=("$pkg")
+  else
+    printf "Skipping %s: not available via apt\n" "$pkg" >&2
+  fi
+done
+
+if [ "${#apt_packages[@]}" -gt 0 ]; then
+  sudo apt install -y "${apt_packages[@]}"
+fi
 
 {{- else }}
 

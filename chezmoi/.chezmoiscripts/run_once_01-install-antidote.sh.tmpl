@@ -3,6 +3,8 @@ set -euo pipefail
 
 # MacOS: Install via Homebrew
 {{ if eq .chezmoi.os "darwin" -}}
+{{ template "package-manager-path.sh" . }}
+
 if ! command -v antidote &> /dev/null; then
   echo "Installing Antidote via Homebrew..."
   brew install antidote
