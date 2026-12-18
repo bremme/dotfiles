@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+
+import shutil
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+IMAGE_SUFFIXES = {".jpg", ".jpeg"}
+VIDEO_SUFFIXES = {".mp4"}
+
+
+def ask_date_time() -> datetime | None:
+    date = subprocess.run(
+        [
+            "zenity",
+            "--calendar",
+            "--title",
+            "Select date",
+            "--date-format=%Y-%m-%d",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if date.returncode != 0:
+        return None
+
+    time = subprocess.run(
+        [
+            "zenity",
+            "--entry",
+            "--title",
+            "Select time",
+            "--text",
+            "Time (HH:MM:SS)",
+            "--entry-text",
+            "12:00:00",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if time.returncode != 0:
+        return None
+
+    try:
+        date_time = datetime.strptime(
+            f"{date.stdout.strip()} {time.stdout.strip()}", "%Y-%m-%d %H:%M:%S"
+        )
+    except ValueError:
+        subprocess.run(
+            ["zenity", "--error", "--text", "Invalid time, use HH:MM:SS."],
+            check=False,
+        )
+        return None
+    return date_time.astimezone()
+
+
+def write_image(file: Path, date_time: datetime) -> subprocess.CompletedProcess:
+    date_string = date_time.strftime("%Y:%m:%d %H:%M:%S")
+    return subprocess.run(
+        [
+            "exiftool",
+            "-overwrite_original",
+            f"-ModifyDate={date_string}",
+            f"-DateTimeOriginal={date_string}",
+            f"-CreateDate={date_string}",
+            str(file),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def write_video(file: Path, date_time: datetime) -> subprocess.CompletedProcess:
+    date_string = date_time.strftime("%Y-%m-%dT%H:%M:%S")
+    temp_file = file.with_name(f"{file.stem}.temp{file.suffix}")
+    result = subprocess.run(
+        [
+            "ffmpeg",
+            "-i",
+            str(file),
+            "-c",
+            "copy",
+            "-map",
+            "0",
+            "-metadata",
+            f"creation_time={date_string}",
+            "-y",
+            str(temp_file),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode == 0:
+        temp_file.replace(file)
+    if temp_file.exists():
+        temp_file.unlink()
+    return result
+
+
+def main(files: list[Path]) -> int:
+    missing_tools = [
+        tool for tool in ("exiftool", "ffmpeg") if shutil.which(tool) is None
+    ]
+    if missing_tools:
+        subprocess.run(
+            [
+                "zenity",
+                "--error",
+                "--text",
+                f"Missing tool(s): {', '.join(missing_tools)}",
+            ],
+            check=False,
+        )
+        return 1
+
+    date_time = ask_date_time()
+    if date_time is None:
+        return 0
+
+    updated = 0
+    failed = 0
+    for file in files:
+        suffix = file.suffix.lower()
+        if file.is_dir() or (
+            suffix not in IMAGE_SUFFIXES and suffix not in VIDEO_SUFFIXES
+        ):
+            continue
+
+        if suffix in IMAGE_SUFFIXES:
+            result = write_image(file, date_time)
+        else:
+            result = write_video(file, date_time)
+
+        if result.returncode == 0:
+            updated += 1
+        else:
+            failed += 1
+            print(f"Error processing {file.name}: {result.stderr}", file=sys.stderr)
+
+    subprocess.run(
+        [
+            "zenity",
+            "--error" if failed else "--info",
+            "--text",
+            f"Updated {updated} file(s) to {date_time:%Y-%m-%d %H:%M:%S}, {failed} failed.",
+        ],
+        check=False,
+    )
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main([Path(string).expanduser() for string in sys.argv[1:]]))
