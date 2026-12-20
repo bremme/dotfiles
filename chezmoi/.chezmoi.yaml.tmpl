@@ -1,9 +1,9 @@
 
-{{- /* Ordered roles: higher levels include everything from lower levels */ -}}
 {{- $roleLevels := dict "base" 0 "server" 1 "workstation" 2 -}}
+
 {{- $role := promptChoiceOnce . "role" "Machine role (base/server/workstation)" (list "base" "server" "workstation") "server" -}}
-{{- if eq $role "edge" }}{{ $role = "base" }}{{ end -}}
 {{- if not (hasKey $roleLevels $role) }}{{ fail (printf "unknown role %q, expected base, server or workstation" $role) }}{{ end -}}
+
 {{- $headless := promptBoolOnce . "headless" "Headless without GUI? (y/n)" (ne $role "workstation") -}}
 {{- $work := promptBoolOnce . "work" "Work account? (y/n)" false -}}
 {{- $gitName := promptStringOnce . "gitName" "Git user name" "bremme" -}}
