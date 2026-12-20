@@ -1,6 +1,6 @@
 [tools]
 {{- range $package := .packages }}
-{{- if and $package.mise (has $.role $package.roles) }}
+{{- if and $package.mise (ge $.roleLevel (index $.roleLevels $package.minRole)) (not (and $.headless (hasKey $package "gui") $package.gui)) }}
 {{ $package.mise }} = "{{ $package.version }}"
 {{- end }}
 {{- end }}

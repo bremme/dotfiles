@@ -22,7 +22,7 @@ printf "Unsupported architecture, try apt install fallback\n"
 sudo apt update
 apt_wanted=(
 {{- range $package := .packages }}
-{{- if and (hasKey $package "apt") (has $.role $package.roles) }}
+{{- if and (hasKey $package "apt") (ge $.roleLevel (index $.roleLevels $package.minRole)) (not (and $.headless (hasKey $package "gui") $package.gui)) }}
 	"{{ $package.apt }}"
 {{- end }}
 {{- end }}
