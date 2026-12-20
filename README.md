@@ -4,9 +4,9 @@ This repository contains my personal dotfiles
 
 ## Pre-requirement
 
-git
-zsh
-shell set to zsh
+* git
+* zsh
+* shell set to zsh
 
 ## Installation
 
