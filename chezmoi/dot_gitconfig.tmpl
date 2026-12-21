@@ -32,7 +32,7 @@
 [user]
     signingkey = C3E043E815A454DE 
 {{ end }}
-{{ if (exec "sh" "-c" "command -v delta >/dev/null 2>&1") }}
+{{- if .lookPath "delta" }}
 [core]
     pager = delta
 [interactive]
