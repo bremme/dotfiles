@@ -52,6 +52,13 @@
 # Ignore for everything NOT linux
 
 .config/Code
+.local/bin/battery-discharge.sh
+.local/bin/battery-restore-save-health.sh
+.local/bin/battery-save-health.sh
+.local/bin/flameshot-gui
+.local/bin/monitors
+.local/bin/open-work-apps.sh
+.local/share/nautilus
 {{- end }}
 
 {{- if not .work }}
