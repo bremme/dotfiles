@@ -93,3 +93,8 @@ packages:
     brew: shellcheck
     apt: shellcheck
     version: latest
+  - minRole: workstation
+    mise: delta
+    brew: git-delta
+    apt: git-delta
+    version: latest
