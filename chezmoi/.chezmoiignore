@@ -1,19 +1,74 @@
-# Linux only files ########################
-# Ignore for everything NOT linux
-{{ if ne .chezmoi.os "linux" }}
-.config/Code
-{{ end }}
+{{- $allow := .allow.base }}
+# Allowed paths for this role: allow.base, plus allow.server when role >= server
+{{- if ge .roleLevel .roleLevels.server }}
+{{-   $allow = concat $allow .allow.server }}
+{{- end }}
+{{- $allow = $allow | uniq | sortAlpha }}
 
-# Work only files #########################
-{{ if not .work }}
+{{- $parents := list }}
+# Parent dirs of nested allowed paths, e.g. ".config/zsh" -> ".config"
+{{- range $allow }}
+{{-   $parts := splitList "/" . }}
+{{-   range $i, $_ := initial $parts }}
+{{-     $parents = append $parents (join "/" (slice $parts 0 (add1 $i))) }}
+{{-   end }}
+{{- end }}
+{{- $parents = $parents | uniq | sortAlpha }}
+
+{{- if lt .roleLevel .roleLevels.workstation }}
+# Role allowlist (base/server) #########################################################
+# Only the allow.* paths from .chezmoidata.yaml are managed. Lines starting with "!"
+# always win, regardless of order. "*" only matches top-level names.
+
+# 1. Ignore everything
+*
+{{-   if $parents }}
+# 2. Keep the parent dirs of nested allowed paths, but ignore what is inside them
+{{-     range $parents }}
+!{{ . }}
+{{ . }}/*
+{{-     end }}
+{{-   end }}
+
+# 3. Allowed paths
+{{-   range $allow }}
+!{{ . }}
+{{-   end }}
+{{- end }}
+
+{{- if .headless }}
+
+# Headless machines ####################################################################
+# Ignore files NOT relevant on headless machine
+
+{{-   range .guiFiles }}
+{{ . }}
+{{-   end }}
+{{- end }}
+
+{{- if ne .chezmoi.os "linux" }}
+
+# Linux only files #####################################################################
+# Ignore for everything NOT linux
+
+.config/Code
+{{- end }}
+
+{{- if not .work }}
+
+# Work only files ######################################################################
+# Ignore when NOT work
+
 .config/git/template
 .config/zsh/custom/30_work.zsh
-{{ end }}
+{{- end }}
 
-# Mac only files ##########################
+{{- if ne .chezmoi.os "darwin" }}
+
+# Mac only files #######################################################################
 # ignore for everything NOT Mac
-{{ if ne .chezmoi.os "darwin" }}
+
 Library
-.gnupg/gpg-agent.conf
+.gnupg
 .dotfiles.Brewfile
-{{ end }}
+{{- end }}

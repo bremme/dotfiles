@@ -1,0 +1,12 @@
+// Place your key bindings in this file to override the defaults
+[
+    // OpenCode needs Ctrl+P in the terminal. VS Code normally uses it for Quick Open.
+    // sendSequence sends the control character for Ctrl+P (0x10, "\u0010") to the shell.
+    // Only active when the terminal has focus, so Quick Open still works in the editor.
+    {
+        "key": "ctrl+p",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0010" },
+        "when": "terminalFocus"
+    }
+]

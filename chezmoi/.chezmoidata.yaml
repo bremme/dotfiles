@@ -1,55 +1,94 @@
+# Role levels (set in .chezmoi.yaml.tmpl): base < server < workstation.
+# Higher roles get everything from lower roles.
+#
+# allow:     opt-in target paths for base and server machines. Workstations get
+#            every file (only the regular .chezmoiignore rules apply).
+#   base:    always deployed
+#   server:  additionally deployed when role >= server
+# guiFiles:  target paths (globs allowed) ignored on headless machines.
+# packages:  installed when role >= minRole; `gui: true` skips them when headless.
+
+allow:
+  base:
+    - .zshenv
+    - .zshrc
+    - .zsh_plugins.txt
+    - .config/zsh
+    - .gitconfig
+    - .config/git
+    - .config/starship.toml
+    - .config/mise
+    - .vimrc
+  server:
+    - .config/fastfetch
+    - .config/uv
+    - .config/black
+    - .config/flake8
+    - .pdbrc
+    - .taskrc
+
+guiFiles:
+  - .config/Code
+  - Library/Application Support/Code
+  - .config/ghostty
+  - .local/share/nautilus
+  - .local/bin/flameshot-gui
+  - .local/bin/monitors
+  - .local/bin/open-work-apps.sh
+  - .local/bin/battery-*
+
 packages:
-  - roles: [edge, server, workstation]
+  - minRole: base
     mise: bat
     brew: bat
     apt: bat
     version: latest
-  - roles: [edge, server, workstation]
+  - minRole: base
     mise: chezmoi
     brew: chezmoi
     apt: chezmoi
     version: latest
-  - roles: [edge, server, workstation]
+  - minRole: base
     mise: eza
     brew: eza
     apt: eza
     version: latest
-  - roles: [server, workstation]
-    mise: fastfetch
-    brew: fastfetch
-    apt: fastfetch
-    version: latest
-  - roles: [edge, server, workstation]
+  - minRole: base
     mise: fzf
     brew: fzf
     apt: fzf
     version: latest
-  - roles: [edge, server, workstation]
+  - minRole: base
     mise: starship
     brew: starship
     apt: starship
     version: latest
-  - roles: [edge, server, workstation]
+  - minRole: base
     mise: zoxide
     brew: zoxide
     apt: zoxide
     version: latest
-  - roles: [edge, server, workstation]
+  - minRole: base
     mise: fd
     brew: fd
     apt: fd-find
     version: latest
-  - roles: [workstation]
+  - minRole: server
+    mise: fastfetch
+    brew: fastfetch
+    apt: fastfetch
+    version: latest
+  - minRole: workstation
     mise: sops
     brew: sops
     apt: sops
     version: latest
-  - roles: [workstation]
+  - minRole: workstation
     mise: age
     brew: age
     apt: age
     version: latest
-  - roles: [workstation]
+  - minRole: workstation
     mise: shellcheck
     brew: shellcheck
     apt: shellcheck

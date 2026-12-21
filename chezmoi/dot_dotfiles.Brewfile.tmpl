@@ -1,5 +1,5 @@
 {{- range $package := .packages }}
-{{- if and $package.brew (has $.role $package.roles) }}
+{{- if and $package.brew (ge $.roleLevel (index $.roleLevels $package.minRole)) (not (and $.headless (hasKey $package "gui") $package.gui)) }}
 brew "{{ $package.brew }}"
 {{- end }}
 {{- end }}
