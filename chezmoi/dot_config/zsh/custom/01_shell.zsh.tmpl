@@ -126,27 +126,6 @@ copy() {
   fi
 }
 
-sudo-askpass-session() {
-    if [[ -n "$SUDO_ASKPASS_SESSION_ACTIVE" ]]; then
-        echo "❌ Sudo askpass session already active."
-        return 1
-    fi
-    export SUDO_ASKPASS_SESSION_ACTIVE=true
-    source ~/.config/zsh/scripts/sudo-askpass-session.sh
-
-    echo "Run 'deactivate-session' to end the sudo askpass session."
-}
-
-deactivate-session() {
-    if [[ -z "$SUDO_ASKPASS_SESSION_ACTIVE" ]]; then
-        echo "❌ No active sudo askpass session."
-        return 1
-    fi
-    cleanup
-    unset SUDO_ASKPASS_SESSION_ACTIVE
-}
-
-
 # Dev shell tools ################################################################################
 # git
 # See https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git for more inspiration
@@ -161,6 +140,7 @@ if command -v git > /dev/null 2>&1; then
    alias gc="git commit"
    alias gcm="_git_commit_message"
    alias gp="git push"
+   alias gf="git fetch"
    alias gl="git pull"
    alias glg="git log"
    alias gd="git diff"
@@ -234,4 +214,51 @@ fi
 {{ if eq .chezmoi.os "darwin" }}
 export HOMEBREW_NO_ENV_HINTS=1
 export GPG_TTY=$(tty)
+
+_sudo_askpass_cleanup() {
+    [[ -n "$SUDO_ASKPASS" ]] && command rm -f "$SUDO_ASKPASS"
+    unset -f sudo 2>/dev/null
+    unset SUDO_ASKPASS SUDO_ASKPASS_SESSION_ACTIVE
+}
+
+sudo-askpass-session() {
+    if [[ -n "$SUDO_ASKPASS_SESSION_ACTIVE" ]]; then
+        echo "❌ Sudo askpass session already active."
+        return 1
+    fi
+
+    local password askpass
+    read -rs "password?Password: "
+    echo
+    if [[ -z "$password" ]]; then
+        echo "❌ No password provided. Cancelled."
+        return 1
+    fi
+    if ! print -r -- "$password" | command sudo -S -k true >/dev/null 2>&1; then
+        echo "❌ Invalid password. Cancelled."
+        return 1
+    fi
+
+    askpass=$(mktemp -t askpass.) || return 1
+    chmod 700 "$askpass"
+    printf '#!/bin/sh\nprintf "%%s\\n" %s\n' "${(q)password}" > "$askpass"
+
+    export SUDO_ASKPASS="$askpass" SUDO_ASKPASS_SESSION_ACTIVE=true
+    sudo() { command sudo -A "$@"; }
+
+    echo "✅ Sudo askpass session active. Run 'deactivate-askpass-session' to end it."
+}
+
+deactivate-askpass-session() {
+    if [[ -z "$SUDO_ASKPASS_SESSION_ACTIVE" ]]; then
+        echo "❌ No active sudo askpass session."
+        return 1
+    fi
+    _sudo_askpass_cleanup
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook zshexit _sudo_askpass_cleanup
+
+
 {{ end }}
