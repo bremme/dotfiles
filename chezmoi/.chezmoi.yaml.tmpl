@@ -1,3 +1,4 @@
+# $schema: https://www.schemastore.org/chezmoi.json
 
 {{- $roleLevels := dict "base" 0 "server" 1 "workstation" 2 -}}
 
@@ -15,6 +16,10 @@
 {{- end }}
 
 sourceDir: {{ .chezmoi.config.sourceDir }}
+
+{{- if lookPath "delta" }}
+pager: delta
+{{- end }}
 
 data:
   role: {{ $role | quote }}
