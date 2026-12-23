@@ -16,22 +16,23 @@
 [push]
     autoSetupRemote = true
 
-{{ if eq .chezmoi.hostname "MC-FL613VQ2RN" }}
+{{- if eq .chezmoi.hostname "MC-FL613VQ2RN" }}
 [commit]
     gpgSign = true
 [user]
     signingkey = 38B2BCCA27FA0C5F
-{{ else if eq .chezmoi.hostname "carbon" }}
+{{- else if eq .chezmoi.hostname "carbon" }}
 [commit]
     gpgSign = true
 [user]
     signingkey = A461B222966381E0
-{{ else if eq .chezmoi.hostname "oxygen" }}
+{{- else if eq .chezmoi.hostname "oxygen" }}
 [commit]
     gpgSign = true
 [user]
     signingkey = C3E043E815A454DE 
-{{ end }}
+{{- end }}
+
 {{- if lookPath "delta" }}
 [core]
     pager = delta
