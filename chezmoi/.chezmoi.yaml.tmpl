@@ -5,9 +5,14 @@
 {{- if not (hasKey $roleLevels $role) }}{{ fail (printf "unknown role %q, expected base, server or workstation" $role) }}{{ end -}}
 
 {{- $headless := promptBoolOnce . "headless" "Headless without GUI? (y/n)" (ne $role "workstation") -}}
-{{- $work := promptBoolOnce . "work" "Work account? (y/n)" false -}}
 {{- $gitName := promptStringOnce . "gitName" "Git user name" "bremme" -}}
 {{- $gitEmail := promptStringOnce . "gitEmail" "Git user email" "6715707+bremme@users.noreply.github.com" -}}
+
+{{- $work := promptBoolOnce . "work" "Work account? (y/n)" false -}}
+{{- $initialUvIndexUrlBase := "" -}}
+{{- if $work -}}
+{{-   $initialUvIndexUrlBase = promptStringOnce . "uvIndexUrlBase" "Company repo URL, ending in 'pypi-all'" -}}
+{{- end }}
 
 sourceDir: {{ .chezmoi.config.sourceDir }}
 
@@ -19,6 +24,10 @@ data:
     {{ $name }}: {{ $level }}
 {{- end }}
   headless: {{ $headless }}
+  # work related settings
   work: {{ $work }}
+{{- if $work }}
+  uvIndexUrlBase: {{ $initialUvIndexUrlBase | quote }}
+{{- end }}
   gitName: {{ $gitName | quote }}
   gitEmail: {{ $gitEmail | quote }}

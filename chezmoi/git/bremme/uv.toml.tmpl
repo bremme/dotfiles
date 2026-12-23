@@ -1,0 +1,12 @@
+preview-features = ["proxy-index"]
+
+[[index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+default = true
+
+[[proxy-index]]
+name = "artifactory-proxy"
+url = "{{ .uvIndexUrlBase }}/simple"
+artifact-base-url = "{{ .uvIndexUrlBase }}/packages/packages"
+proxy-for = "pypi"

@@ -68,6 +68,8 @@
 
 .config/git/template
 .config/zsh/custom/30_work.zsh
+git/bremme/uv.toml
+git/alliander/uv.toml
 {{- end }}
 
 {{- if ne .chezmoi.os "darwin" }}
