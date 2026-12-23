@@ -10,11 +10,9 @@ if [[ -d "$HOME/.lmstudio/bin" ]]; then
    export PATH="$HOME/.lmstudio/bin:$PATH"
 fi
 
-
-if command -v opencode > /dev/null 2>&1; then
+if [[ -d "$HOME/.opencode/bin" ]]; then
    export PATH="$HOME/.opencode/bin:$PATH"
 fi
-
 
 # Make sure mise is loaded first
 if command -v mise > /dev/null 2>&1; then
