@@ -78,6 +78,11 @@ packages:
     brew: fastfetch
     apt: fastfetch
     version: latest
+  - minRole: server
+    mise: ripgrep
+    brew: ripgrep
+    apt: ripgrep
+    version: latest
   - minRole: workstation
     mise: sops
     brew: sops
@@ -97,4 +102,14 @@ packages:
     mise: delta
     brew: git-delta
     apt: git-delta
+    version: latest
+  - minRole: workstation
+    mise: node
+    brew: node
+    apt: node
+    version: latest
+  - minRole: workstation
+    mise: pnpm
+    brew: pnpm
+    apt: pnpm
     version: latest
